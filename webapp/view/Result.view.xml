@@ -1,0 +1,61 @@
+<mvc:View
+    controllerName="transferenciaexpedicao.controller.Result"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    displayBlock="true">
+
+    <Page
+        id="idResultPage"
+        title="Transferência Expedição">
+
+        <content>
+            <Panel
+                id="idResultPanel"
+                class="sapUiResponsiveMargin">
+
+                <headerToolbar>
+                    <Toolbar id="idResultHeaderToolbar">
+                        <Title id="idTransfernciaConcludaTitle" text="Transferência Concluída" />
+                    </Toolbar>
+                </headerToolbar>
+
+                <f:SimpleForm
+                    id="idResultSimpleForm"
+                    editable="false"
+                    labelSpanM="4"
+                    columnsL="1">
+
+                    <f:content>
+                        <Label id="idDocumentoLabel" text="Documento" />
+                        <Input
+                            id="idDocNumberInput"
+                            value="{result>/docNumber}"
+                            placeholder="Sem número de documento"
+                            editable="false" />
+                    </f:content>
+                </f:SimpleForm>
+
+                <ObjectStatus
+                    id="idMovimentoExecutadoComSucessoObjectStatus"
+                    text="Movimento 311 executado com sucesso"
+                    state="Success"
+                    icon="sap-icon://accept"
+                    class="sapUiSmallMargin" />
+
+            </Panel>
+        </content>
+
+        <footer>
+            <OverflowToolbar id="idResultOverflowToolbar">
+                <ToolbarSpacer id="idResultToolbarSpacer" />
+                <Button
+                    id="idSAIRButton"
+                    text="SAIR"
+                    type="Emphasized"
+                    press=".onSAIRButtonPress" />
+            </OverflowToolbar>
+        </footer>
+
+    </Page>
+</mvc:View>
