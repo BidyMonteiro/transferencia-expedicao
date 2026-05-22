@@ -1,0 +1,137 @@
+<mvc:View
+    controllerName="transferenciaexpedicao.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    displayBlock="true">
+
+    <Page
+        id="pageMain"
+        title="Transferência Expedição"
+        showNavButton="false">
+
+        <subHeader>
+            <Bar>
+                <contentLeft>
+                    <Text text="Linha 8" class="sapUiSmallMarginBegin"/>
+                </contentLeft>
+            </Bar>
+        </subHeader>
+
+        <content>
+            <!-- CARD: Destino -->
+            <Panel
+                id="panelDestino"
+                headerText="Destino"
+                expandable="false"
+                class="sapUiResponsiveMargin">
+
+                <f:SimpleForm
+                    id="formDestino"
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    labelSpanL="4" labelSpanM="4" labelSpanS="12"
+                    emptySpanL="0" emptySpanM="0"
+                    columnsL="2" columnsM="2">
+
+                    <f:content>
+                        <Label text="Centro" />
+                        <Input
+                            id="inputCentro"
+                            value="4000"
+                            editable="false" />
+
+                        <Label text="Depósito Destino" required="true" />
+                        <Input
+                            id="inputDeposito"
+                            value="481U"
+                            maxLength="4"
+                            placeholder="Ex: 481U"
+                            liveChange=".onDepositoChange" />
+                    </f:content>
+                </f:SimpleForm>
+            </Panel>
+
+            <!-- CARD: SSCCs -->
+            <Panel
+                id="panelSSCC"
+                expandable="false"
+                class="sapUiResponsiveMargin">
+
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="SSCCs" />
+                        <ToolbarSpacer />
+                        <ObjectStatus
+                            id="ssccCounter"
+                            text="0 itens"
+                            state="Information" />
+                    </Toolbar>
+                </headerToolbar>
+
+                <!-- Input row -->
+                <Toolbar class="sapUiSmallMarginBottom">
+                    <Button
+                        id="btnScan"
+                        icon="sap-icon://bar-code"
+                        type="Default"
+                        tooltip="Scan SSCC"
+                        press=".onScan" />
+                    <Input
+                        id="inputSSCC"
+                        width="100%"
+                        placeholder="Scan ou introduza SSCC"
+                        submit=".onAddSSCC" />
+                    <Button
+                        id="btnAdd"
+                        icon="sap-icon://add"
+                        type="Emphasized"
+                        press=".onAddSSCC" />
+                </Toolbar>
+
+                <!-- Lista -->
+                <List
+                    id="idSSCCsList"
+                    items="{sscc>/SSCCs}"
+                    noDataText="Nenhum SSCC adicionado.">
+                    <items>
+                        <ObjectListItem
+                            id="idQuantidadeObjectListItem"
+                            title="{sscc>Exidv}"
+                            number="{sscc>Quantidade}"
+                            numberUnit="UN">
+                            <firstStatus>
+                                <ObjectStatus
+                                    text="{sscc>StatusText}"
+                                    state="{sscc>StatusState}" />
+                            </firstStatus>
+                            <attributes>
+                                <ObjectAttribute text="{sscc>Meta}" />
+                            </attributes>
+                        </ObjectListItem>
+                    </items>
+                </List>
+            </Panel>
+        </content>
+
+        <!-- Footer -->
+        <footer>
+            <OverflowToolbar>
+                <Button
+                    id="btnLimpar"
+                    text="Limpar"
+                    type="Default"
+                    press=".onLimpar" />
+                <ToolbarSpacer />
+                <Button
+                    id="btnSave"
+                    text="SAVE"
+                    type="Emphasized"
+                    icon="sap-icon://save"
+                    press=".onSave" />
+            </OverflowToolbar>
+        </footer>
+
+    </Page>
+</mvc:View>
